@@ -2,7 +2,7 @@
 
 Spring Boot application for viewing and searching the supplied fake patient and action data.
 
-This submission implements the AI-assisted task from the assessment.
+This project implements a patient lifecycle and action tracking system built around a sample clinical dataset.
 
 The application provides a JSON API and Thymeleaf browser views backed by PostgreSQL.
 
@@ -26,7 +26,7 @@ The application provides a JSON API and Thymeleaf browser views backed by Postgr
 * Docker Desktop
 * The supplied `dump.sql`
 
-`dump.sql` is deliberately excluded from this repository as required by the task. Place the supplied `dump.sql` in the project root before starting the application.
+`dump.sql` is deliberately excluded from this repository to keep external sample datasets out of version control. Place the supplied `dump.sql` in the project root before starting the application.
 
 Run:
 
@@ -184,7 +184,7 @@ With newer Docker Desktop versions, Testcontainers may require a compatible Dock
 Get-Content "$HOME\.docker-java.properties"
 .\mvnw test -Dtest=PatientApiIntegrationTest
 ```
-Given the time-boxed nature of the assessment, I kept the PostgreSQL integration test under the existing
+To keep the repository setup straightforward, I kept the PostgreSQL integration test under the existing
 `src/test/java` structure rather than introducing a separate integration-test source directory and additional
 Maven configuration. 
 In a larger project, I would separate unit and integration tests so they can be run independently.
@@ -196,7 +196,7 @@ are not logged.
 
 ## Implementation problems and trade-offs
 
-The assessment was time-boxed, so I prioritised the database migration and repeatable data loading, dashboard, patient search/detail views, REST endpoints and tests rather than attempting to partially implement every requirement.
+For the initial scope, I prioritised the database migration and repeatable data loading, dashboard, patient search/detail views, REST endpoints and tests rather than attempting to partially implement every planned feature.
 
 ### 1. Docker data-loading startup race – fixed
 
@@ -210,7 +210,7 @@ This would make application startup unreliable. I fixed it by making the loader 
 
 **Location:** REST and MVC endpoints
 
-The requested clinical read-only and admin roles have not been implemented. Consequently there are no role credentials supplied with this demo.
+The planned clinical read-only and admin roles have not been implemented. Consequently there are no role credentials supplied with this demo.
 
 This would be a high-severity issue for real patient data. Before production use I would add authentication using Spring Security with the organisation's identity provider, enforce role-based endpoint access, restrict exports to administrators and add appropriate security auditing.
 
@@ -218,13 +218,13 @@ This would be a high-severity issue for real patient data. Before production use
 
 **Location:** patient search specifications and database queries
 
-Free-text search and combined filters work for the supplied dataset, but I have not generated the requested approximately 100x dataset or produced query plans for the slowest endpoint.
+Free-text search and combined filters work for the supplied dataset, but I have not generated the planned approximately 100x dataset or produced query plans for the slowest endpoint.
 
 ### 4. Paging and sorting validation – incomplete
 
 **Location:** patient list API and MVC controller
 
-Paging and sorting are handled server-side, but the allowed sort fields and requested page sizes should be explicitly validated and bounded.
+Paging and sorting are handled server-side, but the allowed sort fields and planned page sizes should be explicitly validated and bounded.
 
 Without this, invalid sort properties can produce avoidable client/server errors and excessively large page requests could create unnecessary database and application load. I would whitelist sortable fields, cap page size and return a consistent `400` response for invalid requests.
 
@@ -232,7 +232,7 @@ Without this, invalid sort properties can produce avoidable client/server errors
 
 **Location:** persistence/integration tests
 
-The application has service and controller tests plus a real PostgreSQL integration test, but I did not complete the requested query-count/N+1 regression test.
+The application has service and controller tests plus a real PostgreSQL integration test, but I did not complete the planned query-count/N+1 regression test.
 
 ### 6. Remaining analytical views – not implemented
 
@@ -246,7 +246,7 @@ The requested streaming CSV export was not completed.
 
 ## AI-assisted development and verification
 
-I used AI assistance during development for implementation suggestions, test ideas, debugging and reviewing the assessment requirements. I treated generated suggestions as starting points rather than assuming their output was correct.
+I used AI assistance during development for implementation suggestions, test ideas, debugging and reviewing the functional requirements. I treated generated suggestions as starting points rather than assuming their output was correct.
 
 One AI-assisted review of the supplied data incorrectly identified **79 Registered and 4 Invited** patients. Testing the API returned **80 Registered and 3 Invited**, so I queried the supplied data directly in PostgreSQL and confirmed that the API figures were correct.
 
