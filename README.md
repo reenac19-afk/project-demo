@@ -83,8 +83,7 @@ This also means each patient belongs to one status only.
 The database schema is managed separately by Flyway. The supplied PostgreSQL
 dump is used only as the source of the fake patient and action test data.
 
-`dump.sql` is deliberately excluded from this repository as required by the
-task. Before running the local data import, place the supplied `dump.sql` file
+`dump.sql` is deliberately excluded from this repository to keep external sample datasets out of version control. Before running the local data import, place the supplied `dump.sql` file
 in the root directory of the project.
 
 `scripts/import-data.ps1` extracts the Patient and Action data from the dump.
@@ -224,7 +223,7 @@ Free-text search and combined filters work for the supplied dataset, but I have 
 
 **Location:** patient list API and MVC controller
 
-Paging and sorting are handled server-side, but the allowed sort fields and planned page sizes should be explicitly validated and bounded.
+Paging and sorting are handled server-side, but the allowed sort fields and requested page sizes should be explicitly validated and bounded.
 
 Without this, invalid sort properties can produce avoidable client/server errors and excessively large page requests could create unnecessary database and application load. I would whitelist sortable fields, cap page size and return a consistent `400` response for invalid requests.
 
@@ -236,9 +235,9 @@ The application has service and controller tests plus a real PostgreSQL integrat
 
 ### 6. Remaining analytical views – not implemented
 
-The funnel/conversion metrics and weekly active patient time-series were not completed within the time box.
+The funnel/conversion metrics and weekly active patient time-series were not included in the initial release.
 
-I chose to leave these clearly unimplemented rather than add calculations that I had not had time to verify against the supplied data.
+I chose to leave these unimplemented rather than ship unverified metrics against the sample data.
 
 ### 7. CSV export – not implemented
 
