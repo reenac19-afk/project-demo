@@ -242,7 +242,7 @@ I chose to leave these clearly unimplemented rather than add calculations that I
 
 ### 7. CSV export – not implemented
 
-The requested streaming CSV export was not completed.
+The planned streaming CSV export was not completed.
 
 ## AI-assisted development and verification
 
